@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://u6k0sqvtuwu4"]
+
+[ext_resource type="PackedScene" uid="uid://bm3xamvc5l6hy" path="res://scenes/memory_object/memory_object.tscn" id="1_n6qvv"]
+[ext_resource type="Texture2D" uid="uid://bsca2b0ipxdo2" path="res://assets/test_items/frolic.jpg" id="2_xb7he"]
+[ext_resource type="Script" uid="uid://ulgv2j3sc7oh" path="res://scripts/memory_data.gd" id="2_xehml"]
+
+[sub_resource type="Resource" id="Resource_dwr5h"]
+script = ExtResource("2_xehml")
+id = &"frolic"
+object_name = "object_0"
+text = "This is a little guy frolicing back and forth. It makes me feel blank and blank blank #description text"
+metadata/_custom_type_script = "uid://ulgv2j3sc7oh"
+
+[node name="Memory" unique_id=731512730 instance=ExtResource("1_n6qvv")]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+data = SubResource("Resource_dwr5h")
+
+[node name="Sprite3D" parent="." index="0" unique_id=1174039788]
+transform = Transform3D(0.1, 0, 0, 0, 0.09848076, 0.017364819, 0, -0.017364819, 0.09848076, -0.02252388, -0.16453171, 0.9054941)
+texture = ExtResource("2_xb7he")
+
+[node name="Backdrop" parent="." index="1" unique_id=2017493051]
+offset = Vector2(0, -0.106)

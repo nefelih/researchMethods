@@ -1,0 +1,63 @@
+extends Node3D
+class_name MemoryObject
+
+@export var data: MemoryData
+
+@onready var player: Player
+
+var can_interact: bool = false
+
+#@onready var inventory: Inventory #not super necessary
+
+func _ready() -> void:
+	$Sprite3D.visible = false
+	$Backdrop.visible = false
+	
+func _input(event: InputEvent):
+	if (Input.is_action_just_pressed("pick_up") and can_interact == true):
+		#player.picked_up(self)
+		player.picked_up(data)
+		remove_memory($Sprite3D, player)
+
+		
+
+func _on_player_detector_body_entered(body: Node3D) -> void:
+	if body is Player:
+		player_entered(body)
+		
+func player_entered(body: Node3D) -> void:
+	print("memory object entered by player")
+	can_interact = true
+	player = body
+	body.can_move = false
+	memory_display($Sprite3D, body)
+		
+	#removes orb/memoryspawner mesh from sight
+	#if $MemorySpawner.is_in_group("memory"):
+	$MemorySpawner.queue_free()
+		
+	#emit to the stats manager
+	StatsManager.connection()
+	print(StatsManager.current_stat)
+	
+	#figuring out inventory stufff >
+	#removes sprite from possible_items array and puts into inventory array
+	#if (possible_items):
+		#current_item = possible_items.pop_front()
+		#inventory.append(current_item)
+		#memory_display(current_item)
+	
+
+func memory_display(item: Sprite3D, body: Node3D):
+	$Backdrop.visible = true
+	item.visible = true
+	#when this is done with final images, all of the items will be the same size, however these objects are different so theyre just getting manually transformed
+	
+	
+func remove_memory(item: Sprite3D, body: Node3D):
+	$Backdrop.visible = false
+	item.visible = false
+	body.can_move = true
+	can_interact = false
+
+	

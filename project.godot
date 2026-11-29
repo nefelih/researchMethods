@@ -66,6 +66,7 @@ pick_up={
 
 3d_render/layer_1="world"
 3d_render/layer_2="memory"
+3d_render/layer_3="player"
 
 [physics]
 

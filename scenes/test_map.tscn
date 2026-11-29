@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ck6jhxjewfn52" path="res://assets/shaders/color_palettes/1bit-monitor-glow-32x.png" id="2_ss0f2"]
 [ext_resource type="Texture2D" uid="uid://ouir54lgatc0" path="res://assets/shaders/blue_noise/blue_noise.png" id="3_kddbv"]
 [ext_resource type="PackedScene" uid="uid://cq56usnsu754w" path="res://actors/character.tscn" id="4_pw728"]
-[ext_resource type="PackedScene" uid="uid://cpsf53s2bu1pn" path="res://objects/memory_object.tscn" id="5_6gsqv"]
+[ext_resource type="PackedScene" uid="uid://cpsf53s2bu1pn" path="res://scenes/memory_object/memory_spawner.tscn" id="5_6gsqv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_u56q5"]
 shader = ExtResource("1_bdpbv")

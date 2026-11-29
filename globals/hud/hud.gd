@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+@onready var inventory: Inventory
+
 func _ready() -> void:
 	StatsManager.stats_updated.connect(_update_stats)
 	$Stats.value = 50.0
