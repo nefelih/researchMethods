@@ -12,6 +12,7 @@
 [ext_resource type="Shader" uid="uid://d4h5fu557dwcd" path="res://globals/shaders/gradient.gdshader" id="4_qjeyg"]
 [ext_resource type="Texture2D" uid="uid://cnj2tj8gfyrlq" path="res://assets/test_items/guy.jpg" id="6_3qnke"]
 [ext_resource type="Texture2D" uid="uid://fxgpddbcrfpt" path="res://assets/test_items/memory_outline.png" id="8_rnaij"]
+[ext_resource type="PackedScene" uid="uid://bh8sjroy1ymky" path="res://scenes/memory_object/guy.tscn" id="12_ntc4i"]
 
 [sub_resource type="Resource" id="Resource_bh43n"]
 script = ExtResource("3_6qxox")
@@ -81,11 +82,12 @@ _surfaces = [{
 "vertex_data": PackedByteArray("3GMHv9xjBz/cYwc/3GMHP9xjBz/cYwe/3GMHP9xjBz/cYwc/3GMHv9xjBz/cYwe/3GMHv9xjB7/cYwc/3GMHP9xjB7/cYwe/3GMHP9xjB7/cYwc/3GMHv9xjB7/cYwe/3GMHP9xjBz/cYwc/3GMHv9xjBz/cYwe/3GMHP9xjBz/cYwe/3GMHv9xjBz/cYwc/3GMHP9xjB7/cYwc/3GMHv9xjB7/cYwe/3GMHP9xjB7/cYwe/3GMHv9xjB7/cYwc/3GMHP9xjBz/cYwc/3GMHv9xjB7/cYwc/3GMHv9xjBz/cYwc/3GMHP9xjB7/cYwc/3GMHP9xjBz/cYwe/3GMHv9xjB7/cYwe/3GMHv9xjBz/cYwe/3GMHP9xjB7/cYwe//3//f////7//////AAD/v/9//3////+//////wAA/7//f/9/////v/////8AAP+//3//f////7//////AAD/v///AID/////AAAAgP9//7///wCA/////wAAAID/f/+///8AgP////8AAACA/3//v///AID/////AAAAgP9//78AgP//AAD/vwCAAAD///+/AID//wAA/78AgAAA////vwCA//8AAP+/AIAAAP///78AgP//AAD/vwCAAAD///+/")
 }]
 
-[node name="Test" type="Node3D" unique_id=894402557]
+[node name="Test" type="Node3D" unique_id=894402557 node_paths=PackedStringArray("hud")]
 script = ExtResource("1_s36qc")
 memory_objects = Array[PackedScene]([ExtResource("2_6qxox")])
 inventory = SubResource("Resource_bh43n")
 memory = SubResource("Resource_dkg57")
+hud = NodePath("Hud")
 
 [node name="Hud" parent="." unique_id=339379080 instance=ExtResource("1_h3xc6")]
 
@@ -155,8 +157,9 @@ texture = ExtResource("8_rnaij")
 [node name="Memory" parent="SubViewportContainer/SubViewport/World" unique_id=731512730 instance=ExtResource("2_6qxox")]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1.4850774, -6.193866)
 
+[node name="Memory2" parent="SubViewportContainer/SubViewport/World" unique_id=655085170 instance=ExtResource("12_ntc4i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65315604, 1.7855091, -16.512045)
+
 [node name="TestGuy" type="Sprite3D" parent="." unique_id=369600004]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6473355, 4.5516224, -5.370673)
 texture = ExtResource("6_3qnke")
-
-[node name="Catalog" type="Node3D" parent="." unique_id=1745568526]

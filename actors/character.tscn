@@ -4,13 +4,8 @@
 [ext_resource type="Script" uid="uid://ulgv2j3sc7oh" path="res://scripts/memory_data.gd" id="2_bh43n"]
 [ext_resource type="Script" uid="uid://bapwvs1a1a5vl" path="res://scripts/inventory.gd" id="2_yo2jm"]
 
-[sub_resource type="Resource" id="Resource_yo2jm"]
-script = ExtResource("2_bh43n")
-metadata/_custom_type_script = "uid://ulgv2j3sc7oh"
-
 [sub_resource type="Resource" id="Resource_dwr5h"]
 script = ExtResource("2_yo2jm")
-memory_data = SubResource("Resource_yo2jm")
 metadata/_custom_type_script = "uid://bapwvs1a1a5vl"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bvec7"]

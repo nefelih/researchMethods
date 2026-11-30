@@ -10,4 +10,4 @@ func add_memory(memory: MemoryData):
 	memories.append(memory)
 	print("ALL MEMORIES: ", memories)
 	#use memories[i].var method ex: memories[0].id -> parse through to see what data to upload to hud
-	
+		

@@ -4,8 +4,8 @@ class_name GameplayManager
 #changing inventory to be in main gameplay scene so character != in control
 @export var memory_objects: Array[PackedScene]
 @export var inventory: Inventory
-#@export var catalog: ItemCatalog
 @export var memory: MemoryData
+@export var hud: HUDManager
 
 @onready var player: Player = %Character
 
@@ -13,12 +13,15 @@ class_name GameplayManager
 
 
 func _ready() -> void:
-	#if inventory == null:
-		#inventory = catalog.fill_catalog()
-	pass	
+	if player:
+		player.memory_pickup.connect(player_updated)
+		
 	
 func _process(delta: float) -> void:
 	#print("PLAYER INVENTORY: ", player.inventory.memories)
 	pass
 
 #affecting the HUD
+func player_updated(memory: MemoryData):
+	print("signal player pickup emitted : display memory data")
+	hud.display_description(memory.text)

@@ -1,6 +1,9 @@
 extends CanvasLayer
+class_name HUDManager
 
-@onready var inventory: Inventory
+
+@export var inventory: Inventory
+@export var gameplay_manager: GameplayManager
 
 func _ready() -> void:
 	StatsManager.stats_updated.connect(_update_stats)
@@ -13,4 +16,6 @@ func _update_stats(new_stats : int) -> void:
 	$Stats.value = new_stats
 	print("stats value: ", $Stats.value)
 	#does not return anything, update all texture progress bars to be max stats when memory object is collected
-	
+
+func display_description(description: String):
+	print(description)
