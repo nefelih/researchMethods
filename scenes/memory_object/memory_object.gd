@@ -16,10 +16,7 @@ func _ready() -> void:
 func _input(event: InputEvent):
 	if (Input.is_action_just_pressed("pick_up") and can_interact == true):
 		#player.picked_up(self)
-		player.picked_up(data)
 		remove_memory($Sprite3D, player)
-
-		
 
 func _on_player_detector_body_entered(body: Node3D) -> void:
 	if body is Player:
@@ -51,6 +48,7 @@ func player_entered(body: Node3D) -> void:
 func memory_display(item: Sprite3D, body: Node3D):
 	$Backdrop.visible = true
 	item.visible = true
+	player.picked_up(data)
 	#when this is done with final images, all of the items will be the same size, however these objects are different so theyre just getting manually transformed
 	
 	

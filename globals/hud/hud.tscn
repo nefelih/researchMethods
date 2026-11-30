@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://4dojkifs87f4" path="res://globals/hud/hud.gd" id="1_7fs6p"]
 [ext_resource type="Texture2D" uid="uid://b5ypyjd66ecwe" path="res://assets/hud/hud.png" id="2_ivgah"]
+[ext_resource type="FontFile" uid="uid://c56y5fb7m3nft" path="res://assets/fonts/chicago/ChicagoFLF.ttf" id="3_wmtnw"]
 
 [node name="Hud" type="CanvasLayer" unique_id=339379080]
 script = ExtResource("1_7fs6p")
@@ -18,8 +19,12 @@ offset_bottom = 1024.0
 value = 100.0
 
 [node name="Description" type="RichTextLabel" parent="." unique_id=1113592387]
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 38.0
+offset_top = 118.0
+offset_right = 1565.0
+offset_bottom = 341.0
+theme_override_fonts/normal_font = ExtResource("3_wmtnw")
+theme_override_font_sizes/normal_font_size = 24
 
 [node name="Items" type="RichTextLabel" parent="." unique_id=75230819]
 offset_right = 40.0

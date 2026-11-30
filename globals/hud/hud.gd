@@ -1,9 +1,10 @@
 extends CanvasLayer
 class_name HUDManager
 
-
 @export var inventory: Inventory
 @export var gameplay_manager: GameplayManager
+
+var text_display = false
 
 func _ready() -> void:
 	StatsManager.stats_updated.connect(_update_stats)
@@ -12,10 +13,18 @@ func _ready() -> void:
 	#connect to stats manager, each stat has a base level, based on keywords from interviews affect each stat differently <- later scope things
 	#for now, all stats move the same and the reset exists for all of them
 	
+func _input(event: InputEvent) -> void:
+	#remove this if you want the text to continually display until updated
+	#if time, create a system to put random quotes from interviews to help
+	if (Input.is_action_just_pressed("pick_up") and text_display == true):
+		$Description.clear()
+		text_display = false
+		
 func _update_stats(new_stats : int) -> void:
 	$Stats.value = new_stats
 	print("stats value: ", $Stats.value)
 	#does not return anything, update all texture progress bars to be max stats when memory object is collected
 
 func display_description(description: String):
-	print(description)
+	text_display = true
+	$Description.append_text(description)
