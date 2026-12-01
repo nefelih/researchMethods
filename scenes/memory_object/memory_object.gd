@@ -1,3 +1,4 @@
+
 extends Node3D
 class_name MemoryObject
 
@@ -6,6 +7,9 @@ class_name MemoryObject
 @onready var player: Player
 
 var can_interact: bool = false
+
+var pickup_sfx = preload("../../assets/audio/pickup_sfx.mp3")
+var exit_sfx = preload("../../assets/audio/exit_sfx.mp3")
 
 #@onready var inventory: Inventory #not super necessary
 
@@ -48,6 +52,7 @@ func player_entered(body: Node3D) -> void:
 func memory_display(item: Sprite3D, body: Node3D):
 	$Backdrop.visible = true
 	item.visible = true
+	GlobalAudioManager.play_SFX(pickup_sfx, 2)
 	player.picked_up(data)
 	#when this is done with final images, all of the items will be the same size, however these objects are different so theyre just getting manually transformed
 	
@@ -55,7 +60,6 @@ func memory_display(item: Sprite3D, body: Node3D):
 func remove_memory(item: Sprite3D, body: Node3D):
 	$Backdrop.visible = false
 	item.visible = false
+	GlobalAudioManager.play_SFX(exit_sfx, 2)
 	body.can_move = true
 	can_interact = false
-
-	
