@@ -7,12 +7,17 @@ class_name GameplayManager
 @export var memory: MemoryData
 @export var hud: HUDManager
 
+#music
+@export var background_music: Resource
+
 @onready var player: Player = %Character
 
 #inventory script is stored through the player of "picked_up" objects use it to see what is held
 
 
 func _ready() -> void:
+#	check to make sure it is looping, longer play through
+	GlobalAudioManager.play_track(background_music, 0.1)
 	if player:
 		player.memory_pickup.connect(player_updated)
 		
@@ -25,3 +30,4 @@ func _process(delta: float) -> void:
 func player_updated(memory: MemoryData):
 	print("signal player pickup emitted : display memory data")
 	hud.display_description(memory.text)
+	hud.display_name(memory.object_name)

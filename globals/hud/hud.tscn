@@ -27,5 +27,9 @@ theme_override_fonts/normal_font = ExtResource("3_wmtnw")
 theme_override_font_sizes/normal_font_size = 24
 
 [node name="Items" type="RichTextLabel" parent="." unique_id=75230819]
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 995.0
+offset_top = 479.0
+offset_right = 1558.0
+offset_bottom = 827.0
+theme_override_fonts/normal_font = ExtResource("3_wmtnw")
+theme_override_font_sizes/normal_font_size = 24

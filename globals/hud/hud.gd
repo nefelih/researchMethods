@@ -5,9 +5,10 @@ class_name HUDManager
 @export var gameplay_manager: GameplayManager
 
 var text_display = false
+var name_array: Array[String] = []
 
 func _ready() -> void:
-	StatsManager.stats_updated.connect(_update_stats)
+	StatsManager.stats_updated.connect(update_stats)
 	$Stats.value = 50.0
 	print($Stats.value)
 	#connect to stats manager, each stat has a base level, based on keywords from interviews affect each stat differently <- later scope things
@@ -20,7 +21,7 @@ func _input(event: InputEvent) -> void:
 		$Description.clear()
 		text_display = false
 		
-func _update_stats(new_stats : int) -> void:
+func update_stats(new_stats : int) -> void:
 	$Stats.value = new_stats
 	print("stats value: ", $Stats.value)
 	#does not return anything, update all texture progress bars to be max stats when memory object is collected
@@ -28,3 +29,12 @@ func _update_stats(new_stats : int) -> void:
 func display_description(description: String):
 	text_display = true
 	$Description.append_text(description)
+	
+func display_name(name: String):
+	name_array.append(name)
+	print("NAME ARRAY: ", name_array)
+	for item in name_array:
+		print(item)
+		$Items.append_text(item)
+		$Items.newline()
+	#print(name)
