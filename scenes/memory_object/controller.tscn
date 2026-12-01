@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dtktnqxwf3csj"]
+
+[ext_resource type="PackedScene" uid="uid://bm3xamvc5l6hy" path="res://scenes/memory_object/memory_object.tscn" id="1_k2kp3"]
+[ext_resource type="Script" uid="uid://ulgv2j3sc7oh" path="res://scripts/memory_data.gd" id="2_bfrku"]
+[ext_resource type="Texture2D" uid="uid://b80y0rpossycf" path="res://assets/memories/controller.png" id="3_g60ub"]
+
+[sub_resource type="Resource" id="Resource_xeym2"]
+script = ExtResource("2_bfrku")
+id = &"4"
+object_name = "Controller"
+text = "This GameCube controller has helped me build many strong attributes and personalities . I’ve had this controller since I was 12 , I still use this controller on a regular basis to play with close friends "
+metadata/_custom_type_script = "uid://ulgv2j3sc7oh"
+
+[node name="Memory" unique_id=731512730 instance=ExtResource("1_k2kp3")]
+data = SubResource("Resource_xeym2")
+
+[node name="Sprite3D" parent="." index="0" unique_id=1174039788]
+texture = ExtResource("3_g60ub")

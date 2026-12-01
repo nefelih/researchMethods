@@ -15,4 +15,8 @@ metadata/_custom_type_script = "uid://ulgv2j3sc7oh"
 data = SubResource("Resource_8ioxf")
 
 [node name="Sprite3D" parent="." index="0" unique_id=1174039788]
+visible = true
 texture = ExtResource("3_l4wjr")
+
+[node name="Backdrop" parent="." index="1" unique_id=2017493051]
+visible = true

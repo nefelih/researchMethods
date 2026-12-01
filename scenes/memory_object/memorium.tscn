@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dr103xged6yvb"]
+
+[ext_resource type="PackedScene" uid="uid://bm3xamvc5l6hy" path="res://scenes/memory_object/memory_object.tscn" id="1_o8o6t"]
+[ext_resource type="Script" uid="uid://ulgv2j3sc7oh" path="res://scripts/memory_data.gd" id="2_8hm7x"]
+[ext_resource type="Texture2D" uid="uid://bdobdqhgxl3p1" path="res://assets/memories/memorium.png" id="3_57156"]
+
+[sub_resource type="Resource" id="Resource_p6fdy"]
+script = ExtResource("2_8hm7x")
+id = &"5"
+object_name = "Memorium"
+text = "My grandpas memoriam card I keep in my phone, a beautiful excerpt was written in Spanish. Which has motivated me to learn more Spanish so I can fully understand it and also to remember his life. On the other side a picture of him so I can see him when I'm reminded of him."
+metadata/_custom_type_script = "uid://ulgv2j3sc7oh"
+
+[node name="Memory" unique_id=731512730 instance=ExtResource("1_o8o6t")]
+data = SubResource("Resource_p6fdy")
+
+[node name="Sprite3D" parent="." index="0" unique_id=1174039788]
+transform = Transform3D(0.1, 0, 0, 0, 0.09848076, 0.01736482, 0, -0.01736482, 0.09848076, 0, 0, 0.905)
+texture = ExtResource("3_57156")

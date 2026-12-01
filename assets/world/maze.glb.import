@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dypx6l3ry77r1"
-path="res://.godot/imported/maze.gltf-92828af8b9a9dba6ab372b4523db6d02.scn"
+uid="uid://rmqqtwnfngml"
+path="res://.godot/imported/maze.glb-fdb28159714206667d7b37b0fa35c7b8.scn"
 
 [deps]
 
-source_file="res://assets/world/maze.gltf"
-dest_files=["res://.godot/imported/maze.gltf-92828af8b9a9dba6ab372b4523db6d02.scn"]
+source_file="res://assets/world/maze.glb"
+dest_files=["res://.godot/imported/maze.glb-fdb28159714206667d7b37b0fa35c7b8.scn"]
 
 [params]
 

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cxra6kka8toe"]
+
+[ext_resource type="PackedScene" uid="uid://bm3xamvc5l6hy" path="res://scenes/memory_object/memory_object.tscn" id="1_r7m22"]
+[ext_resource type="Texture2D" uid="uid://co5xkoltm6oh6" path="res://assets/memories/flowers.png" id="2_fh7go"]
+[ext_resource type="Script" uid="uid://ulgv2j3sc7oh" path="res://scripts/memory_data.gd" id="2_jd3bt"]
+
+[sub_resource type="Resource" id="Resource_u0xbq"]
+script = ExtResource("2_jd3bt")
+id = &"0"
+object_name = "Flowers"
+text = "Flowers for the holidays"
+metadata/_custom_type_script = "uid://ulgv2j3sc7oh"
+
+[node name="Memory" unique_id=731512730 instance=ExtResource("1_r7m22")]
+data = SubResource("Resource_u0xbq")
+
+[node name="Sprite3D" parent="." index="0" unique_id=1174039788]
+texture = ExtResource("2_fh7go")

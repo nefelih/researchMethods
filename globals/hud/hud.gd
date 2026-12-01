@@ -32,6 +32,7 @@ func display_description(description: String):
 	
 func display_name(name: String):
 	name_array.append(name)
+	$Items.clear()
 	print("NAME ARRAY: ", name_array)
 	for item in name_array:
 		print(item)

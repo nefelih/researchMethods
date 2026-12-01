@@ -4,6 +4,22 @@
 [ext_resource type="Texture2D" uid="uid://b5ypyjd66ecwe" path="res://assets/hud/hud.png" id="2_ivgah"]
 [ext_resource type="FontFile" uid="uid://c56y5fb7m3nft" path="res://assets/fonts/chicago/ChicagoFLF.ttf" id="3_wmtnw"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bh43n"]
+bg_color = Color(0.9411765, 0.9647059, 0.9411765, 1)
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.9411765, 0.9647059, 0.9411765, 1)
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dkg57"]
+bg_color = Color(0.28419998, 0.29, 0.28419998, 1)
+
 [node name="Hud" type="CanvasLayer" unique_id=339379080]
 script = ExtResource("1_7fs6p")
 
@@ -12,11 +28,24 @@ position = Vector2(800, 600)
 texture = ExtResource("2_ivgah")
 
 [node name="Stats" type="ProgressBar" parent="." unique_id=1887025835]
-offset_left = 1088.0
-offset_top = 970.0
-offset_right = 1565.0
-offset_bottom = 1024.0
+offset_left = 1000.0
+offset_top = 1019.0
+offset_right = 1477.0
+offset_bottom = 1057.0
+theme_override_colors/font_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_fonts/font = ExtResource("3_wmtnw")
+theme_override_styles/background = SubResource("StyleBoxFlat_bh43n")
+theme_override_styles/fill = SubResource("StyleBoxFlat_dkg57")
 value = 100.0
+
+[node name="StatsLabel" type="RichTextLabel" parent="." unique_id=760219382]
+offset_left = 995.0
+offset_top = 968.0
+offset_right = 1527.0
+offset_bottom = 1005.0
+theme_override_fonts/normal_font = ExtResource("3_wmtnw")
+theme_override_font_sizes/normal_font_size = 24
+text = "Remembrance"
 
 [node name="Description" type="RichTextLabel" parent="." unique_id=1113592387]
 offset_left = 38.0

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b0eeapkmftkn8"]
+
+[ext_resource type="PackedScene" uid="uid://bm3xamvc5l6hy" path="res://scenes/memory_object/memory_object.tscn" id="1_2v6mk"]
+[ext_resource type="Script" uid="uid://ulgv2j3sc7oh" path="res://scripts/memory_data.gd" id="2_jnyuy"]
+[ext_resource type="Texture2D" uid="uid://drwbkihqrli7p" path="res://assets/memories/painting.png" id="3_6d6r7"]
+
+[sub_resource type="Resource" id="Resource_16yjd"]
+script = ExtResource("2_jnyuy")
+id = &"3"
+object_name = "Painting"
+text = "This is a painting by my late grandmother (not the loved one mentioned in other questions). It was hung in my childhood living room for my teenage years, and having it in my NYC apartment reminds me of family and previous homes."
+metadata/_custom_type_script = "uid://ulgv2j3sc7oh"
+
+[node name="Memory" unique_id=731512730 instance=ExtResource("1_2v6mk")]
+data = SubResource("Resource_16yjd")
+
+[node name="Sprite3D" parent="." index="0" unique_id=1174039788]
+transform = Transform3D(0.1, 0, 0, 0, 0.09848076, 0.01736482, 0, -0.01736482, 0.09848076, 0, 0, 0.905)
+texture = ExtResource("3_6d6r7")
