@@ -9,6 +9,7 @@ class_name GameplayManager
 
 #music
 @export var background_music: Resource
+@export var white_noise: Resource
 
 @onready var player: Player = %Character
 
@@ -18,6 +19,7 @@ class_name GameplayManager
 func _ready() -> void:
 #	check to make sure it is looping, longer play through
 	GlobalAudioManager.play_track(background_music, 0.1)
+	GlobalAudioManager.play_SFX(white_noise, 5)
 	if player:
 		player.memory_pickup.connect(player_updated)
 		
