@@ -15,6 +15,7 @@ var mouse_sensitivity = 0.002 #look around ?
 
 var walking_sfx = preload("res://assets/audio/walking_sfx.mp3")
 
+var current_rotation: int = 0
 
 func _ready():
 	walking_sfx.loop = true
@@ -34,10 +35,22 @@ func get_input():
 	
 	
 func _input(event):
-	pass
+	if Input.is_action_just_pressed("turn_left"):
+		rotate_y(deg_to_rad(90.0))
+		current_rotation = rotation_degrees.y
 	
+	if Input.is_action_just_pressed("turn_right"):
+		rotate_y(deg_to_rad(-90.0))
+		current_rotation = rotation_degrees.y
+			
 	
 func _physics_process(delta: float) -> void:
+	if Input.is_action_pressed("look_back"):
+		var back_rotation = current_rotation - 180.0
+		rotation_degrees.y = back_rotation
+	if Input.is_action_just_released("look_back"):
+		rotation_degrees.y = current_rotation
+	
 	if (can_move):
 		get_input()
 		move_and_slide()
