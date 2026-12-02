@@ -8,6 +8,7 @@ class_name MemoryObject
 
 var can_interact: bool = false
 
+
 var pickup_sfx = preload("../../assets/audio/pickup_sfx.mp3")
 var exit_sfx = preload("../../assets/audio/exit_sfx.mp3")
 
@@ -50,6 +51,11 @@ func player_entered(body: Node3D) -> void:
 	
 
 func memory_display(item: Sprite3D, body: Node3D):
+	print("camera 2D coords:", player.camera.get_viewport().get_visible_rect().size / 2)
+	var cam_2D = player.camera.get_viewport().get_visible_rect().size / 2
+	item.global_position = player.camera.project_position(cam_2D, 1.0)
+	$Backdrop.global_position = player.camera.project_position(cam_2D, 1.2)
+
 	$Backdrop.visible = true
 	item.visible = true
 	GlobalAudioManager.play_SFX(pickup_sfx, 2)

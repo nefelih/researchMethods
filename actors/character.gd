@@ -2,17 +2,18 @@
 extends CharacterBody3D
 class_name Player
 
+signal memory_pickup
+
 @export var inventory: Inventory
 
-var walking_sfx = preload("res://assets/audio/walking_sfx.mp3")
-
-signal memory_pickup
+@onready var camera = $Camera3D
+@onready var can_move: bool = true
 
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 var speed = 1.5
 var mouse_sensitivity = 0.002 #look around ?
 
-var can_move: bool = true
+var walking_sfx = preload("res://assets/audio/walking_sfx.mp3")
 
 
 func _ready():

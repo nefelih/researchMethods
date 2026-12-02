@@ -30,8 +30,8 @@ func display_description(description: String):
 	text_display = true
 	$Description.append_text(description)
 	
-func display_name(name: String):
-	name_array.append(name)
+func display_name(memory_name: String):
+	name_array.append(memory_name)
 	$Items.clear()
 	print("NAME ARRAY: ", name_array)
 	for item in name_array:

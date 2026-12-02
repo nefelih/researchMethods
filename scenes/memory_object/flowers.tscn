@@ -14,5 +14,5 @@ metadata/_custom_type_script = "uid://ulgv2j3sc7oh"
 [node name="Memory" unique_id=731512730 instance=ExtResource("1_r7m22")]
 data = SubResource("Resource_u0xbq")
 
-[node name="Sprite3D" parent="." index="0" unique_id=1174039788]
+[node name="Sprite3D" parent="." index="1" unique_id=1174039788]
 texture = ExtResource("2_fh7go")
