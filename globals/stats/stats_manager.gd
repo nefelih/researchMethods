@@ -2,13 +2,23 @@ extends Node
 
 signal stats_updated
 
+@onready var objects = get_tree().get_nodes_in_group("memory")
+
 var current_stat : int = 50
 var max_stats : int = 100
 var time_passed : int = Time.get_ticks_msec()
 var current_time : int = Time.get_ticks_msec()
-
+var collection_count : int = 0
 
 func connection():
+	var total_objects = objects.size()
+	collection_count += 1
+#	win condition
+	#print("TOTAL OBJECTS: ", total_objects)
+	#print("OBJECTS ARRAY: ", objects)
+	if (collection_count == total_objects):
+		print("YOU HAVE WON, nav to end")
+
 	current_time = time_passed
 	current_stat = max_stats
 	stats_updated.emit(current_stat)

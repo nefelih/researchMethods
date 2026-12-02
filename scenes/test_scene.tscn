@@ -15,6 +15,8 @@
 [ext_resource type="PackedScene" uid="uid://db4xiwa5cwk5k" path="res://scenes/memory_object/family.tscn" id="14_pln1h"]
 [ext_resource type="PackedScene" uid="uid://dr103xged6yvb" path="res://scenes/memory_object/memorium.tscn" id="14_u0xbq"]
 [ext_resource type="PackedScene" uid="uid://dtktnqxwf3csj" path="res://scenes/memory_object/controller.tscn" id="15_8gixj"]
+[ext_resource type="PackedScene" uid="uid://b0eeapkmftkn8" path="res://scenes/memory_object/painting.tscn" id="15_hf2sn"]
+[ext_resource type="PackedScene" uid="uid://c6svgibseq48c" path="res://scenes/memory_object/piano.tscn" id="16_qq5q4"]
 
 [sub_resource type="Resource" id="Resource_bh43n"]
 script = ExtResource("3_6qxox")
@@ -208,11 +210,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.637, 2, -18.937)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.881, 2, -10.89)
 
 [node name="Family" parent="SubViewportContainer/SubViewport/World" unique_id=1568343952 instance=ExtResource("14_pln1h")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66.114876, 2, -9.86237)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.690697, 2, -12.801386)
 
-[node name="Memory" parent="SubViewportContainer/SubViewport/World" unique_id=22647513 instance=ExtResource("15_8gixj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.923, 2, -8.492)
-visible = false
+[node name="Controller" parent="SubViewportContainer/SubViewport/World" unique_id=22647513 instance=ExtResource("15_8gixj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.705967, 2, -8.492)
+
+[node name="Painting" parent="SubViewportContainer/SubViewport/World" unique_id=146359810 instance=ExtResource("15_hf2sn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.856277, 2, -7.7473145)
+
+[node name="Piano" parent="SubViewportContainer/SubViewport/World" unique_id=251223286 instance=ExtResource("16_qq5q4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.19241, 2, -9.534505)
 
 [node name="Test" type="Node3D" parent="SubViewportContainer/SubViewport/World" unique_id=393862591]
 visible = false
@@ -237,7 +244,7 @@ visible = false
 transform = Transform3D(7.488571, -2.8144808, 0, 2.8144808, 7.488571, 0, 0, 0, 8, -7.773186, 3.9773178, -7.6704154)
 shape = SubResource("SphereShape3D_bvec7")
 
-[node name="TestPrism" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/World/Test/TestMemoryPrism" unique_id=260283157 groups=["memory"]]
+[node name="TestPrism" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/World/Test/TestMemoryPrism" unique_id=260283157]
 transform = Transform3D(3.7442856, -1.4072404, 0, 1.4072404, 3.7442856, 0, 0, 0, 4, -8.368563, 3.9773178, -7.6704154)
 mesh = SubResource("PrismMesh_bvec7")
 
