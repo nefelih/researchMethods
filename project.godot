@@ -29,7 +29,12 @@ window/size/viewport_height=1200
 [file_customization]
 
 folder_colors={
-"res://assets/": "blue"
+"res://actors/": "green",
+"res://assets/": "blue",
+"res://globals/": "pink",
+"res://license/": "gray",
+"res://scenes/": "purple",
+"res://scripts/": "purple"
 }
 
 [global_group]

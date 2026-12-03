@@ -39,3 +39,7 @@ func display_name(memory_name: String):
 		$Items.append_text(item)
 		$Items.newline()
 	#print(name)
+
+#func _process(delta: float) -> void:
+	#if StatsManager.collection_count == 6:
+		#display_description("You have collected all the memories")

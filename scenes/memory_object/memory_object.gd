@@ -8,7 +8,6 @@ class_name MemoryObject
 
 var can_interact: bool = false
 
-
 var pickup_sfx = preload("../../assets/audio/pickup_sfx.mp3")
 var exit_sfx = preload("../../assets/audio/exit_sfx.mp3")
 

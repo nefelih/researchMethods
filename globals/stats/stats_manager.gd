@@ -3,6 +3,7 @@ extends Node
 signal stats_updated
 
 @onready var objects = get_tree().get_nodes_in_group("memory")
+@onready var pickup_sfx = preload("../../assets/audio/pickup_sfx.mp3")
 
 var current_stat : int = 50
 var max_stats : int = 100
@@ -16,8 +17,12 @@ func connection():
 #	win condition
 	#print("TOTAL OBJECTS: ", total_objects)
 	#print("OBJECTS ARRAY: ", objects)
+	print(collection_count)
 	if (collection_count == total_objects):
 		print("YOU HAVE WON, nav to end")
+		GlobalAudioManager.play_SFX(pickup_sfx, 2)
+		get_tree().change_scene_to_file("res://scenes/win.tscn")
+
 
 	current_time = time_passed
 	current_stat = max_stats
