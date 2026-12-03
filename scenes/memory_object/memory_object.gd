@@ -19,6 +19,7 @@ func _ready() -> void:
 	
 func _input(event: InputEvent):
 	if (Input.is_action_just_pressed("pick_up") and can_interact == true):
+		StatsManager.timer.paused = false
 		#player.picked_up(self)
 		remove_memory($Sprite3D, player)
 
@@ -40,6 +41,7 @@ func player_entered(body: Node3D) -> void:
 	#emit to the stats manager
 	StatsManager.connection()
 	print(StatsManager.current_stat)
+	StatsManager.timer.paused = true
 	
 	#figuring out inventory stufff >
 	#removes sprite from possible_items array and puts into inventory array
@@ -59,9 +61,8 @@ func memory_display(item: Sprite3D, body: Node3D):
 	item.visible = true
 	GlobalAudioManager.play_SFX(pickup_sfx, 2)
 	player.picked_up(data)
-	#when this is done with final images, all of the items will be the same size, however these objects are different so theyre just getting manually transformed
 	
-	
+		
 func remove_memory(item: Sprite3D, body: Node3D):
 	$Backdrop.visible = false
 	item.visible = false
