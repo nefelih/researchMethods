@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bdobdqhgxl3p1"
-path.s3tc="res://.godot/imported/memorium.png-3320a4a0d6e6c04eb5f59b30574f73b8.s3tc.ctex"
+path.s3tc="res://.godot/imported/memoriam.png-8d4d3f01dbc7bdc1058c22ba96ce6155.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/memories/memorium.png"
-dest_files=["res://.godot/imported/memorium.png-3320a4a0d6e6c04eb5f59b30574f73b8.s3tc.ctex"]
+source_file="res://assets/memories/memoriam.png"
+dest_files=["res://.godot/imported/memoriam.png-8d4d3f01dbc7bdc1058c22ba96ce6155.s3tc.ctex"]
 
 [params]
 

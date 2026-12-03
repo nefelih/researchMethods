@@ -1,3 +1,81 @@
 [gd_scene format=3 uid="uid://c02koxb7fl6y"]
 
+[ext_resource type="Shader" uid="uid://bjqyg5hl5ubco" path="res://globals/shaders/test_scene.gdshader" id="1_h0cgr"]
+[ext_resource type="Script" uid="uid://r1ioim3mlmf5" path="res://scenes/lose.gd" id="1_r44po"]
+[ext_resource type="Texture2D" uid="uid://ck6jhxjewfn52" path="res://assets/shaders/color_palettes/1bit-monitor-glow-32x.png" id="2_a5bqv"]
+[ext_resource type="AudioStream" uid="uid://civ1o0m45cqc7" path="res://assets/audio/white_noise.mp3" id="2_r44po"]
+[ext_resource type="Texture2D" uid="uid://ouir54lgatc0" path="res://assets/shaders/blue_noise/blue_noise.png" id="3_alj87"]
+[ext_resource type="AudioStream" uid="uid://b8kwu466a26ck" path="res://assets/audio/pickup_sfx.mp3" id="3_sgf0w"]
+[ext_resource type="FontFile" uid="uid://c56y5fb7m3nft" path="res://assets/fonts/chicago/ChicagoFLF.ttf" id="4_r44po"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yj0ov"]
+shader = ExtResource("1_h0cgr")
+shader_parameter/u_dither_tex = ExtResource("3_alj87")
+shader_parameter/u_color_tex = ExtResource("2_a5bqv")
+shader_parameter/u_bit_depth = 90
+shader_parameter/u_contrast = 1.05
+shader_parameter/u_offset = -0.1
+shader_parameter/u_dither_size = 2
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_sgf0w"]
+
 [node name="Lose" type="Node2D" unique_id=655728090]
+script = ExtResource("1_r44po")
+background_music = ExtResource("2_r44po")
+pickup_sfx = ExtResource("3_sgf0w")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=277606261]
+material = SubResource("ShaderMaterial_yj0ov")
+offset_right = 1600.0
+offset_bottom = 1200.0
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=482986321]
+handle_input_locally = false
+size = Vector2i(1600, 1200)
+render_target_update_mode = 4
+
+[node name="Background" type="Sprite2D" parent="SubViewportContainer/SubViewport" unique_id=1724924853]
+modulate = Color(0.14767182, 0.14767179, 0.14767179, 1)
+position = Vector2(800, 600)
+scale = Vector2(1600, 1200)
+texture = SubResource("CanvasTexture_sgf0w")
+
+[node name="Title" type="RichTextLabel" parent="." unique_id=2021589495]
+offset_left = 615.0
+offset_top = 493.0
+offset_right = 996.0
+offset_bottom = 544.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_colors/default_color = Color(0.9411765, 0.9647059, 0.9411765, 1)
+theme_override_fonts/normal_font = ExtResource("4_r44po")
+theme_override_font_sizes/normal_font_size = 24
+text = "what is a home?"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Quote" type="RichTextLabel" parent="." unique_id=214547490]
+offset_left = 410.0
+offset_top = 563.0
+offset_right = 1210.0
+offset_bottom = 592.0
+pivot_offset_ratio = Vector2(0.5, 0)
+theme_override_colors/default_color = Color(0.9411765, 0.9647059, 0.9411765, 1)
+theme_override_fonts/normal_font = ExtResource("4_r44po")
+theme_override_font_sizes/normal_font_size = 42
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Continue" type="RichTextLabel" parent="." unique_id=1732858968]
+offset_left = 615.0
+offset_top = 1076.0
+offset_right = 996.0
+offset_bottom = 1127.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_colors/default_color = Color(0.9411765, 0.9647059, 0.9411765, 1)
+theme_override_fonts/normal_font = ExtResource("4_r44po")
+theme_override_font_sizes/normal_font_size = 24
+text = "Press Y to continue..."
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1

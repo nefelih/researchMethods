@@ -15,7 +15,6 @@ class_name GameplayManager
 
 #inventory script is stored through the player of "picked_up" objects use it to see what is held
 
-
 func _ready() -> void:
 #	check to make sure it is looping, longer play through
 	GlobalAudioManager.play_track(background_music, 0.1)
@@ -33,3 +32,4 @@ func player_updated(memory: MemoryData):
 	print("signal player pickup emitted : display memory data")
 	hud.display_description(memory.text)
 	hud.display_name(memory.object_name)
+	

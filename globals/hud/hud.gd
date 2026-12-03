@@ -11,6 +11,7 @@ func _ready() -> void:
 	StatsManager.stats_updated.connect(update_stats)
 	$Stats.value = 50.0
 	print($Stats.value)
+	$Description.append_text("What are you searching for...?")
 	#connect to stats manager, each stat has a base level, based on keywords from interviews affect each stat differently <- later scope things
 	#for now, all stats move the same and the reset exists for all of them
 	
@@ -18,8 +19,13 @@ func _input(event: InputEvent) -> void:
 	#remove this if you want the text to continually display until updated
 	#if time, create a system to put random quotes from interviews to help
 	if (Input.is_action_just_pressed("pick_up") and text_display == true):
-		$Description.clear()
-		text_display = false
+		#win condition
+		if StatsManager.win == true:
+			win_condition()
+			StatsManager.win = false #only run once
+		else:
+			$Description.clear()
+			text_display = false
 		
 func update_stats(new_stats : int) -> void:
 	$Stats.value = new_stats
@@ -28,6 +34,7 @@ func update_stats(new_stats : int) -> void:
 
 func display_description(description: String):
 	text_display = true
+	$Description.clear()
 	$Description.append_text(description)
 	
 func display_name(memory_name: String):
@@ -39,7 +46,25 @@ func display_name(memory_name: String):
 		$Items.append_text(item)
 		$Items.newline()
 	#print(name)
+	
+func win_condition():
+	print("WIN CONDITION")
+	$Description.clear()
+	$Description.append_text("You have found all memories...")
+	$Timer.start()
+	
 
-#func _process(delta: float) -> void:
-	#if StatsManager.collection_count == 6:
-		#display_description("You have collected all the memories")
+func _on_timer_timeout() -> void:
+	get_tree().change_scene_to_file("res://scenes/win.tscn")
+	
+func lose_condition():
+	print("LOSE CONDITION")
+	get_tree().change_scene_to_file("res://scenes/lose.tscn")
+
+	
+
+func _process(delta: float) -> void:
+	#lose condition
+	if StatsManager.lose == true:
+		lose_condition()
+		StatsManager.lose = false #only run once

@@ -10,6 +10,8 @@ var max_stats : int = 100
 var time_passed : int = Time.get_ticks_msec()
 var current_time : int = Time.get_ticks_msec()
 var collection_count : int = 0
+var win : bool = false
+var lose: bool = false
 
 func connection():
 	var total_objects = objects.size()
@@ -19,9 +21,9 @@ func connection():
 	#print("OBJECTS ARRAY: ", objects)
 	print(collection_count)
 	if (collection_count == total_objects):
-		print("YOU HAVE WON, nav to end")
-		GlobalAudioManager.play_SFX(pickup_sfx, 2)
-		get_tree().change_scene_to_file("res://scenes/win.tscn")
+		win = true
+		#GlobalAudioManager.play_SFX(pickup_sfx, 2)
+		#get_tree().change_scene_to_file("res://scenes/win.tscn")
 
 
 	current_time = time_passed
@@ -30,7 +32,7 @@ func connection():
 	#reset shader, or see how to make it not horrible lol
 		
 	if (current_stat < 0):
-		print("GAME OVER, complete disconnection")
+		lose = true
 #		transition to end of game scene with some text on black screen
 		#create some sort of black out thing/renav to beginning, or depending on interviews add in a quote
 	

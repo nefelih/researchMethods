@@ -1,3 +1,81 @@
 [gd_scene format=3 uid="uid://cn57uoxubfdg8"]
 
+[ext_resource type="Script" uid="uid://cwya1yy3lqox5" path="res://scenes/win.gd" id="1_4826q"]
+[ext_resource type="AudioStream" uid="uid://civ1o0m45cqc7" path="res://assets/audio/white_noise.mp3" id="2_531e2"]
+[ext_resource type="AudioStream" uid="uid://b8kwu466a26ck" path="res://assets/audio/pickup_sfx.mp3" id="3_d70ak"]
+[ext_resource type="Shader" uid="uid://bjqyg5hl5ubco" path="res://globals/shaders/test_scene.gdshader" id="4_woh6y"]
+[ext_resource type="Texture2D" uid="uid://ck6jhxjewfn52" path="res://assets/shaders/color_palettes/1bit-monitor-glow-32x.png" id="5_rx2gv"]
+[ext_resource type="Texture2D" uid="uid://ouir54lgatc0" path="res://assets/shaders/blue_noise/blue_noise.png" id="6_doh3d"]
+[ext_resource type="FontFile" uid="uid://c56y5fb7m3nft" path="res://assets/fonts/chicago/ChicagoFLF.ttf" id="7_ir6vj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5dn2x"]
+shader = ExtResource("4_woh6y")
+shader_parameter/u_dither_tex = ExtResource("6_doh3d")
+shader_parameter/u_color_tex = ExtResource("5_rx2gv")
+shader_parameter/u_bit_depth = 90
+shader_parameter/u_contrast = 1.05
+shader_parameter/u_offset = -0.1
+shader_parameter/u_dither_size = 2
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_inwc4"]
+
 [node name="Win" type="Node2D" unique_id=1192199825]
+script = ExtResource("1_4826q")
+background_music = ExtResource("2_531e2")
+pickup_sfx = ExtResource("3_d70ak")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=636762812]
+material = SubResource("ShaderMaterial_5dn2x")
+offset_right = 1600.0
+offset_bottom = 1200.0
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1343042866]
+handle_input_locally = false
+size = Vector2i(1600, 1200)
+render_target_update_mode = 4
+
+[node name="Background" type="Sprite2D" parent="SubViewportContainer/SubViewport" unique_id=2040022910]
+modulate = Color(0.14767182, 0.14767179, 0.14767179, 1)
+position = Vector2(800, 600)
+scale = Vector2(1600, 1200)
+texture = SubResource("CanvasTexture_inwc4")
+
+[node name="Text" type="RichTextLabel" parent="." unique_id=678977970]
+offset_left = 615.0
+offset_top = 493.0
+offset_right = 996.0
+offset_bottom = 544.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_colors/default_color = Color(0.9411765, 0.9647059, 0.9411765, 1)
+theme_override_fonts/normal_font = ExtResource("7_ir6vj")
+theme_override_font_sizes/normal_font_size = 24
+text = "#put ending text here"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Quote" type="RichTextLabel" parent="." unique_id=1835605439]
+offset_left = 410.0
+offset_top = 563.0
+offset_right = 1210.0
+offset_bottom = 592.0
+pivot_offset_ratio = Vector2(0.5, 0)
+theme_override_colors/default_color = Color(0.9411765, 0.9647059, 0.9411765, 1)
+theme_override_fonts/normal_font = ExtResource("7_ir6vj")
+theme_override_font_sizes/normal_font_size = 42
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Continue" type="RichTextLabel" parent="." unique_id=2089810429]
+offset_left = 615.0
+offset_top = 1076.0
+offset_right = 996.0
+offset_bottom = 1127.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_colors/default_color = Color(0.9411765, 0.9647059, 0.9411765, 1)
+theme_override_fonts/normal_font = ExtResource("7_ir6vj")
+theme_override_font_sizes/normal_font_size = 24
+text = "Press Y to restart..."
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1

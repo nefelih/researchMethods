@@ -2,12 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://bm3xamvc5l6hy" path="res://scenes/memory_object/memory_object.tscn" id="1_o8o6t"]
 [ext_resource type="Script" uid="uid://ulgv2j3sc7oh" path="res://scripts/memory_data.gd" id="2_8hm7x"]
-[ext_resource type="Texture2D" uid="uid://bdobdqhgxl3p1" path="res://assets/memories/memorium.png" id="3_57156"]
+[ext_resource type="Texture2D" uid="uid://bdobdqhgxl3p1" path="res://assets/memories/memoriam.png" id="3_57156"]
 
 [sub_resource type="Resource" id="Resource_p6fdy"]
 script = ExtResource("2_8hm7x")
 id = &"5"
-object_name = "Memorium"
+object_name = "Memoriam Card"
 text = "My grandpas memoriam card I keep in my phone, a beautiful excerpt was written in Spanish. Which has motivated me to learn more Spanish so I can fully understand it and also to remember his life. On the other side a picture of him so I can see him when I'm reminded of him."
 metadata/_custom_type_script = "uid://ulgv2j3sc7oh"
 
