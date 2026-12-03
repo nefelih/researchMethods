@@ -11,6 +11,9 @@ func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("pick_up"):
 		GlobalAudioManager.play_SFX(pickup_sfx, 5)
 		$Quote.clear()
+		StatsManager.lose = false
+		StatsManager.current_stat = StatsManager.live_time
+		StatsManager.restart_timer()
 		get_tree().change_scene_to_file("res://scenes/test_scene.tscn")
 		
 func choose_quote():

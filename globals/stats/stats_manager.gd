@@ -14,7 +14,7 @@ var lose: bool = false
 var time_passed : int = Time.get_ticks_msec()
 var current_time : int = Time.get_ticks_msec()
 var timer : Timer
-var live_time = 10.0
+var live_time = 100.0
 
 func _ready() -> void:
 	timer = Timer.new()
@@ -31,7 +31,10 @@ func _physics_process(delta: float) -> void:
 		
 	if (current_stat < 0):
 		lose = true
-
+		
+	#print("CURRENT_STAT: ", current_stat)
+	#print("TIMER TIMER LEFT: ", timer.time_left)
+		
 func _on_timer_timeout() -> void:
 	current_stat = -1
 	print("RAN OUT OF TIME")
@@ -59,3 +62,7 @@ func disconnection():
 #may have to adjust shader code for "destabilization"
 	#use time function to make this continually decrease current_stat to < 0 unless connection is called
 	pass
+	
+func restart_timer():
+	print("TIMER RESTARTING")
+	timer.start(live_time)

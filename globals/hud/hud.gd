@@ -63,11 +63,13 @@ func _on_timer_timeout() -> void:
 	
 func lose_condition():
 	print("LOSE CONDITION")
+	StatsManager.lose = false #only run once
 	get_tree().change_scene_to_file("res://scenes/lose.tscn")
 	
 
 func _process(delta: float) -> void:
 	#lose condition
 	if StatsManager.lose == true:
+		print("STATS MANAGER.LOST == TRUE > CONDITION: ", StatsManager.lose)
 		lose_condition()
-		StatsManager.lose = false #only run once
+		print("STATS MANAGER CONDITION: ", StatsManager.lose)
