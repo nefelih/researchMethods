@@ -1,6 +1,7 @@
 extends Node
 
 signal stats_updated
+signal pickup_complete(complete: bool)
 
 @onready var objects = get_tree().get_nodes_in_group("memory")
 @onready var pickup_sfx = preload("../../assets/audio/pickup_sfx.mp3")
@@ -17,6 +18,7 @@ var timer : Timer
 var live_time = 100.0
 
 func _ready() -> void:
+	pickup_complete.emit(false)
 	timer = Timer.new()
 	timer.wait_time = live_time
 	timer.one_shot = true
@@ -38,6 +40,11 @@ func _physics_process(delta: float) -> void:
 func _on_timer_timeout() -> void:
 	current_stat = -1
 	print("RAN OUT OF TIME")
+	
+#func pickup_completed():
+	##e has been pressed post running into an object
+	#pickup_complete.emit()
+	
 	
 func connection():
 	var total_objects = objects.size()

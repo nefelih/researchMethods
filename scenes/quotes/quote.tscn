@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://otgqhht0xqns"]
+
+[ext_resource type="Script" uid="uid://dlyd73pqwd3jh" path="res://scenes/quotes/quote.gd" id="1_5r4l3"]
+[ext_resource type="FontFile" uid="uid://c56y5fb7m3nft" path="res://assets/fonts/chicago/ChicagoFLF.ttf" id="1_a3378"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a3378"]
+emission_enabled = true
+emission = Color(0.95, 0.95, 0.95, 1)
+emission_energy_multiplier = 5.0
+
+[sub_resource type="TextMesh" id="TextMesh_bvec7"]
+material = SubResource("StandardMaterial3D_a3378")
+font = ExtResource("1_a3378")
+font_size = 64
+autowrap_mode = 3
+width = 600.0
+
+[node name="Quote" type="Node3D" unique_id=1667472723]
+script = ExtResource("1_5r4l3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1218612137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = SubResource("TextMesh_bvec7")

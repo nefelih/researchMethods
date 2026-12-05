@@ -14,7 +14,6 @@ func _ready() -> void:
 	$Stats3.value = 100.0
 
 	#print($Stats.value)
-	$Description.append_text("What are you searching for...?")
 	#connect to stats manager, each stat has a base level, based on keywords from interviews affect each stat differently <- later scope things
 	#for now, all stats move the same and the reset exists for all of them
 	

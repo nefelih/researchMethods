@@ -1,4 +1,3 @@
-
 extends Node3D
 class_name MemoryObject
 
@@ -20,7 +19,7 @@ func _ready() -> void:
 func _input(event: InputEvent):
 	if (Input.is_action_just_pressed("pick_up") and can_interact == true):
 		StatsManager.timer.paused = false
-		#player.picked_up(self)
+		StatsManager.pickup_complete.emit(true)
 		remove_memory($Sprite3D, player)
 
 func _on_player_detector_body_entered(body: Node3D) -> void:
