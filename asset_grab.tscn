@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://duwyymqnkyby2"]
+
+[ext_resource type="Shader" uid="uid://bjqyg5hl5ubco" path="res://globals/shaders/test_scene.gdshader" id="1_0hr3m"]
+[ext_resource type="Texture2D" uid="uid://ck6jhxjewfn52" path="res://assets/shaders/color_palettes/1bit-monitor-glow-32x.png" id="2_qbb38"]
+[ext_resource type="Texture2D" uid="uid://ouir54lgatc0" path="res://assets/shaders/blue_noise/blue_noise.png" id="3_1ilfn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0hr3m"]
+shader = ExtResource("1_0hr3m")
+shader_parameter/u_dither_tex = ExtResource("3_1ilfn")
+shader_parameter/u_color_tex = ExtResource("2_qbb38")
+shader_parameter/u_bit_depth = 200
+shader_parameter/u_contrast = 1.0
+shader_parameter/u_offset = -0.1
+shader_parameter/u_dither_size = 2
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_qbb38"]
+
+[node name="Asset" type="Node2D" unique_id=1256292786]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=892768956]
+material = SubResource("ShaderMaterial_0hr3m")
+offset_right = 2500.0
+offset_bottom = 1700.0
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=197444445]
+handle_input_locally = false
+size = Vector2i(2500, 1700)
+render_target_update_mode = 4
+
+[node name="Background" type="Sprite2D" parent="SubViewportContainer/SubViewport" unique_id=1308776397]
+modulate = Color(0.14767182, 0.14767179, 0.14767179, 1)
+position = Vector2(1250, 850)
+scale = Vector2(2500, 1700)
+texture = SubResource("CanvasTexture_qbb38")

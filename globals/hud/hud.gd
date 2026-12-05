@@ -6,9 +6,11 @@ class_name HUDManager
 
 var text_display = false
 var name_array: Array[String] = []
+var monitor: bool = false
 
 func _ready() -> void:
 	StatsManager.stats_updated.connect(update_stats)
+	StatsManager.pickup_complete.connect(should_monitor)
 	$Stats.value = 100.0
 	$Stats2.value = 100.0
 	$Stats3.value = 100.0
@@ -17,6 +19,7 @@ func _ready() -> void:
 	#connect to stats manager, each stat has a base level, based on keywords from interviews affect each stat differently <- later scope things
 	#for now, all stats move the same and the reset exists for all of them
 	
+
 func _input(event: InputEvent) -> void:
 	#remove this if you want the text to continually display until updated
 	#if time, create a system to put random quotes from interviews to help
@@ -28,6 +31,12 @@ func _input(event: InputEvent) -> void:
 		else:
 			$Description.clear()
 			text_display = false
+			$Description.append_text("What are you searching for...?")
+			
+			
+func should_monitor(stat_signal: bool) -> void:
+	monitor = stat_signal
+	
 				
 func update_stats(new_stats : int) -> void:
 	$Stats.value = new_stats

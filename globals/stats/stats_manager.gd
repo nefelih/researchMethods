@@ -28,6 +28,7 @@ func _ready() -> void:
 	
 func _physics_process(delta: float) -> void:
 	if not timer.is_stopped():
+		#pickup_complete.emit(false)
 		current_stat = timer.time_left
 		stats_updated.emit(current_stat)
 		
@@ -40,10 +41,6 @@ func _physics_process(delta: float) -> void:
 func _on_timer_timeout() -> void:
 	current_stat = -1
 	print("RAN OUT OF TIME")
-	
-#func pickup_completed():
-	##e has been pressed post running into an object
-	#pickup_complete.emit()
 	
 	
 func connection():

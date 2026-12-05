@@ -14,6 +14,7 @@ var speed = 1.5
 var mouse_sensitivity = 0.002 #look around ?
 
 var walking_sfx = preload("res://assets/audio/walking_sfx.mp3")
+var turn_sfx = preload("res://assets/audio/pickup_sfx.mp3")
 
 var current_rotation: int = 0
 
@@ -36,10 +37,12 @@ func get_input():
 	
 func _input(event):
 	if Input.is_action_just_pressed("turn_left"):
+		GlobalAudioManager.play_SFX(turn_sfx, 2)
 		rotate_y(deg_to_rad(90.0))
 		current_rotation = rotation_degrees.y
 	
 	if Input.is_action_just_pressed("turn_right"):
+		GlobalAudioManager.play_SFX(turn_sfx, 2)
 		rotate_y(deg_to_rad(-90.0))
 		current_rotation = rotation_degrees.y
 			

@@ -11,6 +11,7 @@ class_name GameplayManager
 #music
 @export var background_music: Resource
 @export var white_noise: Resource
+@export var bulletin_sfx: Resource
 
 @onready var player : Player = %Character
 @onready var timer : Timer = $Timer
@@ -43,6 +44,7 @@ func player_updated(memory: MemoryData):
 	print("signal player pickup emitted : display memory data")
 	timer.stop()
 	should_monitor = false
+	#StatsManager.pickup_complete.emit(true)
 	hud.display_description(memory.text)
 	hud.display_name(memory.object_name)
 	
@@ -51,13 +53,13 @@ func pickup_complete(complete: bool):
 	if complete:
 		start_timer()
 		should_monitor = true
-		StatsManager.pickup_complete.emit(false)
+		#StatsManager.pickup_complete.emit(false)
 
 	
 func start_timer() -> void:
 	if motivation == true || existence == true || remembrance == true:
 		print("TIMER RERUNNING")
-		var rand_time = randi_range(5, 10)
+		var rand_time = randi_range(8, 12)
 		timer.start(rand_time)
 	
 
@@ -66,22 +68,25 @@ func _on_timer_timeout() -> void:
 		if motivation == true:
 			var size = GlobalVars.motivation_quotes.size()
 			var index = randi_range(0, size-1)
+			GlobalAudioManager.play_SFX(bulletin_sfx, 2)
 			hud.display_description(start_string + "\n" + GlobalVars.motivation_quotes[index])
-			await get_tree().create_timer(10).timeout
+			#await get_tree().create_timer(5).timeout
 			start_timer()
 		
 		if existence == true:
 			var size = GlobalVars.existence_quotes.size()
 			var index = randi_range(0, size-1)
+			GlobalAudioManager.play_SFX(bulletin_sfx, 2)
 			hud.display_description(start_string + "\n" + GlobalVars.existence_quotes[index])
-			await get_tree().create_timer(randf_range(0.5, 3.0)).timeout
+			#await get_tree().create_timer(5).timeout
 			start_timer()
 			
 		if remembrance == true:
 			var size = GlobalVars.remembrance_quotes.size()
 			var index = randi_range(0, size-1)
+			GlobalAudioManager.play_SFX(bulletin_sfx, 2)
 			hud.display_description(start_string + "\n" + GlobalVars.remembrance_quotes[index])
-			await get_tree().create_timer(randf_range(0.5, 3.0)).timeout
+			#await get_tree().create_timer(5).timeout
 			start_timer()
 	
 func _on_motivation_body_entered(body: Node3D) -> void:

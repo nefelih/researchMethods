@@ -17,7 +17,7 @@ func _ready() -> void:
 	$Backdrop.visible = false
 	
 func _input(event: InputEvent):
-	if (Input.is_action_just_pressed("pick_up") and can_interact == true):
+	if (Input.is_action_just_pressed("pick_up") && can_interact == true):
 		StatsManager.timer.paused = false
 		StatsManager.pickup_complete.emit(true)
 		remove_memory($Sprite3D, player)
